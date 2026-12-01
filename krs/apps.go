@@ -14,7 +14,6 @@ const (
 	typeAndroidApps       uint16 = 0x0101
 	typeWindowsApps       uint16 = 0x0200
 	typeDarwinApps        uint16 = 0x0300
-	typeDarwinAppDirs     uint16 = 0x0301
 	typeLinuxApps         uint16 = 0x0500
 )
 
@@ -90,9 +89,6 @@ func collectAppSections(apps *AppPatterns) []section {
 	if p := encodeStringList(apps.Darwin.Apps); len(p) > 0 {
 		out = append(out, section{typeDarwinApps, p})
 	}
-	if p := encodeStringList(apps.Darwin.AppDirs); len(p) > 0 {
-		out = append(out, section{typeDarwinAppDirs, p})
-	}
 	if p := encodeStringList(normalizeStrings(apps.Linux.Apps, false)); len(p) > 0 {
 		out = append(out, section{typeLinuxApps, p})
 	}
@@ -118,8 +114,6 @@ func decodeAppSection(b *Bundle, typeID uint16, payload []byte) error {
 		b.Apps.Windows.Apps = items
 	case typeDarwinApps:
 		b.Apps.Darwin.Apps = items
-	case typeDarwinAppDirs:
-		b.Apps.Darwin.AppDirs = items
 	case typeLinuxApps:
 		b.Apps.Linux.Apps = items
 	default:

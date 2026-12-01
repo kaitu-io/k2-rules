@@ -77,7 +77,7 @@ func main() {
 		}
 		yamlFiles++
 		path := filepath.Join(dir, name)
-		if errs := validateAny(path); len(errs) > 0 {
+		if errs := validateFile(path); len(errs) > 0 {
 			fmt.Fprintf(os.Stderr, "FAIL %s\n", path)
 			for _, err := range errs {
 				fmt.Fprintf(os.Stderr, "  - %v\n", err)

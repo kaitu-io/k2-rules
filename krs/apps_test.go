@@ -119,12 +119,11 @@ func checkSlice(t *testing.T, name string, got, want []string) {
 	}
 }
 
-// Linux exact names and macOS bundle dirs round-trip through both readers.
+// Linux exact names round-trip through both readers.
 // A bundle with no sets at all is valid (apps-only, e.g. direct-apps.krs).
-func TestAppSections_LinuxAndDarwinDirsRoundTrip(t *testing.T) {
+func TestAppSections_LinuxRoundTrip(t *testing.T) {
 	in := &krs.Bundle{Apps: &krs.AppPatterns{
 		Linux:   krs.LinuxPatterns{Apps: []string{"qbittorrent-nox", "Motrix"}},
-		Darwin:  krs.DarwinPatterns{AppDirs: []string{"/Applications/qBittorrent.app"}},
 		Windows: krs.WindowsPatterns{Apps: []string{"Thunder.exe"}},
 	}}
 	var buf bytes.Buffer
@@ -139,7 +138,6 @@ func TestAppSections_LinuxAndDarwinDirsRoundTrip(t *testing.T) {
 		t.Fatal("Apps nil after round-trip")
 	}
 	checkSlice(t, "Linux.Apps", got.Apps.Linux.Apps, []string{"Motrix", "qbittorrent-nox"})
-	checkSlice(t, "Darwin.AppDirs", got.Apps.Darwin.AppDirs, []string{"/Applications/qBittorrent.app"})
 	checkSlice(t, "Windows.Apps", got.Apps.Windows.Apps, []string{"thunder.exe"})
 	if len(got.Sets) != 0 {
 		t.Errorf("Sets = %d, want 0", len(got.Sets))

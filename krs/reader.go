@@ -102,7 +102,7 @@ func decodeSection(b *Bundle, typeID uint16, payload []byte) error {
 	case typeDomainExcludeBySet:
 		return decodeDomainBySet(b, payload, true)
 	case typeAndroidInstallers, typeAndroidApps, typeWindowsApps, typeDarwinApps,
-		typeDarwinAppDirs, typeLinuxApps:
+		typeLinuxApps:
 		return decodeAppSection(b, typeID, payload)
 	case typeDomainSuffixIndex, typeDomainExcludeIndex:
 		return nil // index sections are consumed by Open(), ignored by ReadBundle

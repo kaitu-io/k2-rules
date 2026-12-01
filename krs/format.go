@@ -78,9 +78,6 @@ type WindowsPatterns struct {
 // DarwinPatterns: glob, case-sensitive (macOS process basenames preserve case).
 type DarwinPatterns struct {
 	Apps []string
-	// AppDirs are absolute .app bundle directories, case-sensitive, exact
-	// (no glob). Emitted as-is, not lowercased.
-	AppDirs []string
 }
 
 // LinuxPatterns: exact process names (basename of /proc/PID/exe),

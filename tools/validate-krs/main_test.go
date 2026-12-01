@@ -136,7 +136,6 @@ func TestCheckRuleFloor_AppOnlyBundle(t *testing.T) {
 		wantErr string // "" = pass
 	}{
 		{"apps only passes", "direct-apps.krs", &krs.Bundle{Apps: apps}, ""},
-		{"darwin dirs only counts", "direct-apps.krs", &krs.Bundle{Apps: &krs.AppPatterns{Darwin: krs.DarwinPatterns{AppDirs: []string{"/Applications/X.app"}}}}, ""},
 		{"no apps", "direct-apps.krs", &krs.Bundle{}, "no apps"},
 		{"has a set", "direct-apps.krs", &krs.Bundle{Sets: set, Apps: apps}, "must have no sets"},
 		{"other bundle still needs rules", "xx.krs", &krs.Bundle{Apps: apps}, "0 rules"},

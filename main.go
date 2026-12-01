@@ -219,17 +219,17 @@ func main() {
 		}
 	}
 
-	// direct-apps.krs: apps-only bundle (no sets) of download / remote / proxy /
-	// cloud-drive clients that always go direct. Standalone, so skipped with
-	// -country. Fatal when the YAML is missing: a release without it would
-	// silently drop the feature.
+	// direct-apps.krs: apps-only bundle (no sets) generated from one upstream
+	// (Loyalsoldier applications.txt). Standalone, so skipped with -country.
+	// Fatal on any fetch / guard failure: never ship a degraded list.
 	if *onlyCountry == "" {
 		log.Println("=== building direct-apps.krs ===")
-		daPath := filepath.Join("app-bypass", "direct-apps.yaml")
-		daApps, err := loadDirectAppsYAML(daPath)
+		daApps, err := fetchDirectApps(loyalsoldierApplicationsURL)
 		if err != nil {
-			log.Fatalf("load %s: %v", daPath, err)
+			log.Fatalf("direct-apps: %v", err)
 		}
+		log.Printf("  direct-apps: windows=%d darwin=%d linux=%d",
+			len(daApps.Windows.Apps), len(daApps.Darwin.Apps), len(daApps.Linux.Apps))
 		if err := writeKRSBundle(filepath.Join(*outDir, "direct-apps.krs"), nil, daApps); err != nil {
 			log.Fatalf("write direct-apps.krs: %v", err)
 		}

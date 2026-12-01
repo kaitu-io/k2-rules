@@ -33,24 +33,6 @@ darwin:
     - "WeChatHelper*"              # prefix glob
 ```
 
-## direct-apps.yaml (schema v3)
-
-`direct-apps.yaml` is not a region preset. It compiles to its own apps-only bundle `direct-apps.krs` (no rule sets), which the engine expands for a `{match: {app_set: "direct-apps"}}` route — the built-in desktop "always direct" list (download/BT, proxy/mesh clients, remote desktop, domestic Chinese cloud drives).
-
-```yaml
-version: 3
-set: direct-apps
-apps:
-  - app: qBittorrent
-    category: download          # download | proxy | remote | clouddrive
-    windows: [qbittorrent.exe]  # exact, ends .exe, lowercased at compile
-    darwin_dirs: [/Applications/qBittorrent.app]  # absolute .app bundle dir
-    linux: [qbittorrent-nox]    # exact /proc/PID/exe basename, case-sensitive
-    evidence: ["oss:blackmatrix7/ios_rule_script/rule/Clash/Download/Download.list"]
-```
-
-Rules (enforced by `tools/validate-app-bypass`): no `*` anywhere; every app needs `evidence` (`lab:<YYYY-MM-DD>-<host>` or `oss:<owner>/<repo>/<path>`); generic names (`helper.exe`, `update*.exe`, `*server.exe`, `*service.exe`, ...) need an `oss:` source; no name in two apps; no overseas cloud drives; never a browser (a browser going direct defeats the tunnel for the user's browsing).
-
 ## Matching semantics
 
 The `installers` / `apps` lists are an **inclusion claim**: "these apps belong to this region." A runtime match means the k2 client treats the app as region-specific traffic and routes it through the region's tunnel — it is **not** an exclusion list.

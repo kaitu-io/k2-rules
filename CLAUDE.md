@@ -84,12 +84,11 @@ Flat app patterns 0x0100-0x05FF:  entry: uvarint(len) + utf-8, sorted ASC
   0x0101  AndroidApps             glob, case-sensitive
   0x0200  WindowsApps             glob, lowercased at compile (case-insensitive match)
   0x0300  DarwinApps              glob, case-sensitive
-  0x0301  DarwinAppDirs           absolute .app bundle dirs, exact, case-sensitive
   0x0400  IOSApps                 (reserved)
   0x0500  LinuxApps               exact process names, case-sensitive
 ```
 
-**Reserved namespaces**: 0x0014-0x001F (future routing), 0x0102-0x01FF, 0x0201-0x02FF, 0x0302-0x03FF (future platform sub-categories), 0x0600+ (future platforms).
+**Reserved namespaces**: 0x0014-0x001F (future routing), 0x0102-0x01FF, 0x0201-0x02FF, 0x0301-0x03FF (future platform sub-categories), 0x0600+ (future platforms).
 
 ### Glob semantics (app patterns)
 
@@ -115,6 +114,8 @@ Not every `.krs` is per-region or the single overseas umbrella. Some are standal
   **`gamesAnchors` caveat (documented in full in `sources.go`)**: unlike `tencentOverseasAnchors` (real incident IPs), these are placeholders — the first advertised block from each ASN's current `ipverse/asn-ip` aggregated list, not an observed game server. The guard therefore only proves "the upstream ASN feed for this vendor is still reachable and still shaped like their block" — it does **not** prove that any specific address is still a live game server, or that the vendor still operates that block today beyond what the aggregated list currently claims. Upgrading each anchor to a packet-capture-observed IP (cross-checked at bgp.tools) would close that gap; not done yet. `gamesAnchors` must stay 1:1 with `games-ip`'s `IPURLs` (enforced by `games_test.go`) — otherwise the guard degrades from "every vendor ASN feed is alive" to "at least one is."
 
 - **`ageverify.krs`** — two domain-only sets for sites that gate or block visitors by IP under an age-assurance law. `ageverify-adult` (v2fly `category-porn`) is jurisdiction-neutral; `ageverify-gb` (v2fly `reddit` / `discord` / `bluesky` / `twitter` / `spotify` / `steam` / `xbox` + hand-kept dating-app domains) is the set of non-adult services that demand a selfie/ID from a **UK** IP. The law is the UK Online Safety Act — a UK statute, not EU — and the EU is not one jurisdiction here (DSA covers adult platforms only; FR/IT/DE each enforce their own), so a future FR/IT set is a sibling `ageverify-<cc>`, never an "eu" set. Client semantics are the **inverse** of the country profiles: these names go to the proxy while everything else stays direct, and the exit must be outside GB (for `ageverify-adult` also outside FR/IT/DE). Roblox and YouTube are deliberately absent — their checks are global, no exit changes them. Fail-closed: `validateAgeVerify` (`main.go`) aborts the build if any anchor in `ageVerifyAnchors` (one per v2fly file) is missing, because `buildSets` only WARNs on a renamed data file. Same whole-build blast radius as games.
+
+- **`direct-apps.krs`** — apps-only (no sets): process names a VPN client sends direct. Generated on every build from one upstream, Loyalsoldier/clash-rules `applications.txt` (`loyalsoldierApplicationsURL`), with no local additions or exclusions; `*.exe` goes to Windows, every other name to both Darwin and Linux. Fail-closed (`direct_apps.go`): fewer than 50 names, any `*`, or a missing anchor (`qbittorrent.exe`, `thunder.exe`, `aria2c.exe`, `v2ray.exe`, `aria2c`, `qbittorrent-nox`) aborts the build.
 
 - **`ads.krs`** — one domain-only set, `ads` (~900 ad / tracking hosts: v2fly `category-ads`, plus the `@ads`-tagged rules of `category-ads-all`). Client semantics: `match.names: ["ads"]` with `via: reject`, placed **ahead of every other route** — a CN ad host is also in `cn-sites` and would otherwise win `direct` first. Inert until a client names it. Host-level only (the DNS layer answers NXDOMAIN): ads served from a content host are out of reach. Deliberately the conservative half of v2fly's ads data — `category-ads-all` also includes whole provider files (sentry, segment, adjust, …), i.e. the vendors' own sites, and only its `@ads` rules are taken.
 

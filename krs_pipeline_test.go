@@ -164,43 +164,12 @@ func TestWriteKRSBundle_RoundTrip(t *testing.T) {
 	}
 }
 
-func TestLoadDirectAppsYAML_Flattens(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "direct-apps.yaml")
-	body := `
-version: 3
-set: direct-apps
-apps:
-  - app: Thunder
-    category: download
-    windows: ["Thunder.exe", "downloadservice.exe"]
-    darwin_dirs: ["/Applications/Thunder.app"]
-    linux: []
-    evidence: ["oss:blackmatrix7/ios_rule_script/rule/Clash/Download/Download.list"]
-  - app: qBittorrent
-    category: download
-    windows: ["qbittorrent.exe"]
-    darwin_dirs: ["/Applications/qBittorrent.app"]
-    linux: ["qbittorrent-nox"]
-    evidence: ["lab:2026-12-01-win11"]
-`
-	if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	apps, err := loadDirectAppsYAML(path)
-	if err != nil {
-		t.Fatalf("loadDirectAppsYAML: %v", err)
-	}
-	if got := strings.Join(apps.Windows.Apps, ","); got != "Thunder.exe,downloadservice.exe,qbittorrent.exe" {
-		t.Errorf("windows: %s", got)
-	}
-	if got := strings.Join(apps.Darwin.AppDirs, ","); got != "/Applications/Thunder.app,/Applications/qBittorrent.app" {
-		t.Errorf("darwin dirs: %s", got)
-	}
-	if got := strings.Join(apps.Linux.Apps, ","); got != "qbittorrent-nox" {
-		t.Errorf("linux: %s", got)
-	}
-
-	// Compile and read back: Windows lowercased, no sets.
+// An apps-only bundle (no sets) compiles, round-trips with Windows lowercased,
+// and is listed in the manifest with ruleCount 0.
+func TestWriteKRSBundle_AppsOnly(t *testing.T) {
+	apps := &krs.AppPatterns{}
+	apps.Windows.Apps = []string{"Thunder.exe", "qbittorrent.exe"}
+	apps.Linux.Apps = []string{"qbittorrent-nox"}
 	out := filepath.Join(t.TempDir(), "direct-apps.krs")
 	if err := writeKRSBundle(out, nil, apps); err != nil {
 		t.Fatalf("writeKRSBundle: %v", err)
@@ -216,22 +185,11 @@ apps:
 	if len(got.Sets) != 0 {
 		t.Errorf("sets: %d, want 0", len(got.Sets))
 	}
-	if g := strings.Join(got.Apps.Windows.Apps, ","); g != "downloadservice.exe,qbittorrent.exe,thunder.exe" {
+	if g := strings.Join(got.Apps.Windows.Apps, ","); g != "qbittorrent.exe,thunder.exe" {
 		t.Errorf("round-trip windows: %s", g)
 	}
-
-	// The manifest lists it with ruleCount 0.
-	dir := filepath.Dir(out)
-	m := buildManifest(dir)
+	m := buildManifest(filepath.Dir(out))
 	if mb, ok := m.Bundles["direct-apps"]; !ok || mb.RuleCount != 0 {
 		t.Errorf("manifest entry: %+v ok=%v", mb, ok)
-	}
-}
-
-// A missing file is fatal for direct-apps (unlike region app-bypass YAML):
-// shipping a release without it would silently drop the feature.
-func TestLoadDirectAppsYAML_MissingIsError(t *testing.T) {
-	if _, err := loadDirectAppsYAML(filepath.Join(t.TempDir(), "nope.yaml")); err == nil {
-		t.Fatal("missing file must be an error")
 	}
 }

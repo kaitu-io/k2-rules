@@ -140,7 +140,7 @@ func appCount(a *krs.AppPatterns) int {
 	}
 	return len(a.Android.Installers) + len(a.Android.Apps) +
 		len(a.Windows.Apps) + len(a.Linux.Apps) +
-		len(a.Darwin.Apps) + len(a.Darwin.AppDirs)
+		len(a.Darwin.Apps)
 }
 
 // loadPrevCounts reads ruleCount per region from a previous manifest.json path

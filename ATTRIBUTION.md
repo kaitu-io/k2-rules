@@ -85,4 +85,5 @@ repository's project license and is not affected by the bundle license.
 - **Tranco** — https://tranco-list.eu (Le Pochat et al., NDSS 2019)
   - Used for: one-time seed of `ads/never-block.txt` (top 2000 of the 2026-11-21 daily list). Not fetched at build time, not part of any published bundle.
 
-- **Community process-name rule lists** — used for: the `oss:` evidence of `app-bypass/direct-apps.yaml` (process names only; no rule data is copied into any bundle beyond the names themselves). Each entry cites its source file as `oss:<owner>/<repo>/<path>`; sources include blackmatrix7/ios_rule_script, Loyalsoldier/clash-rules (CC-BY-SA 4.0), ACL4SSR/ACL4SSR, LM-Firefly/Rules, zyxtoworld/rules, IvanSolis1989/Smart-Config-Kit, XinSSS/AdditionalRuleList, liristy/ssrules, lzy1377/ClashRule, kn007/patch, and Homebrew/homebrew-cask (macOS `.app` names).
+- **Loyalsoldier/clash-rules** — https://github.com/Loyalsoldier/clash-rules (GPL-3.0)
+  - Used for: process names of `direct-apps.krs` (`applications.txt`), fetched at build time.
