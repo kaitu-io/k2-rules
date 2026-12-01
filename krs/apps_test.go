@@ -2,6 +2,8 @@ package krs_test
 
 import (
 	"bytes"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/kaitu-io/k2-rules/krs"
@@ -115,4 +117,41 @@ func checkSlice(t *testing.T, name string, got, want []string) {
 			t.Errorf("%s[%d]: got %q want %q", name, i, got[i], want[i])
 		}
 	}
+}
+
+// Linux exact names and macOS bundle dirs round-trip through both readers.
+// A bundle with no sets at all is valid (apps-only, e.g. direct-apps.krs).
+func TestAppSections_LinuxAndDarwinDirsRoundTrip(t *testing.T) {
+	in := &krs.Bundle{Apps: &krs.AppPatterns{
+		Linux:   krs.LinuxPatterns{Apps: []string{"qbittorrent-nox", "Motrix"}},
+		Darwin:  krs.DarwinPatterns{AppDirs: []string{"/Applications/qBittorrent.app"}},
+		Windows: krs.WindowsPatterns{Apps: []string{"Thunder.exe"}},
+	}}
+	var buf bytes.Buffer
+	if err := krs.WriteBundle(&buf, in); err != nil {
+		t.Fatalf("WriteBundle: %v", err)
+	}
+	got, err := krs.ReadBundle(buf.Bytes())
+	if err != nil {
+		t.Fatalf("ReadBundle: %v", err)
+	}
+	if got.Apps == nil {
+		t.Fatal("Apps nil after round-trip")
+	}
+	checkSlice(t, "Linux.Apps", got.Apps.Linux.Apps, []string{"Motrix", "qbittorrent-nox"})
+	checkSlice(t, "Darwin.AppDirs", got.Apps.Darwin.AppDirs, []string{"/Applications/qBittorrent.app"})
+	checkSlice(t, "Windows.Apps", got.Apps.Windows.Apps, []string{"thunder.exe"})
+	if len(got.Sets) != 0 {
+		t.Errorf("Sets = %d, want 0", len(got.Sets))
+	}
+
+	path := filepath.Join(t.TempDir(), "direct-apps.krs")
+	if err := os.WriteFile(path, buf.Bytes(), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	db, err := krs.Open(path)
+	if err != nil {
+		t.Fatalf("Open: %v", err)
+	}
+	defer db.Close()
 }

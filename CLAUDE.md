@@ -84,11 +84,12 @@ Flat app patterns 0x0100-0x05FF:  entry: uvarint(len) + utf-8, sorted ASC
   0x0101  AndroidApps             glob, case-sensitive
   0x0200  WindowsApps             glob, lowercased at compile (case-insensitive match)
   0x0300  DarwinApps              glob, case-sensitive
+  0x0301  DarwinAppDirs           absolute .app bundle dirs, exact, case-sensitive
   0x0400  IOSApps                 (reserved)
-  0x0500  LinuxApps               (reserved)
+  0x0500  LinuxApps               exact process names, case-sensitive
 ```
 
-**Reserved namespaces**: 0x0014-0x001F (future routing), 0x0102-0x01FF, 0x0201-0x02FF, 0x0301-0x03FF (future platform sub-categories), 0x0600+ (future platforms).
+**Reserved namespaces**: 0x0014-0x001F (future routing), 0x0102-0x01FF, 0x0201-0x02FF, 0x0302-0x03FF (future platform sub-categories), 0x0600+ (future platforms).
 
 ### Glob semantics (app patterns)
 
