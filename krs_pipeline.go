@@ -71,6 +71,42 @@ func loadAppBypassYAML(path string) (*krs.AppPatterns, error) {
 	return apps, nil
 }
 
+// directAppsYAMLv3 mirrors app-bypass/direct-apps.yaml. Authoritative
+// validation lives in tools/validate-app-bypass.
+type directAppsYAMLv3 struct {
+	Version int    `yaml:"version"`
+	Set     string `yaml:"set"`
+	Apps    []struct {
+		Windows    []string `yaml:"windows"`
+		DarwinDirs []string `yaml:"darwin_dirs"`
+		Linux      []string `yaml:"linux"`
+	} `yaml:"apps"`
+}
+
+// loadDirectAppsYAML flattens every app in direct-apps.yaml into one
+// AppPatterns. Unlike region app-bypass YAML, a missing file is an error:
+// building a release without it would silently drop the feature.
+func loadDirectAppsYAML(path string) (*krs.AppPatterns, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("read %s: %w", path, err)
+	}
+	var raw directAppsYAMLv3
+	if err := yaml.NewDecoder(bytes.NewReader(data)).Decode(&raw); err != nil {
+		return nil, fmt.Errorf("yaml decode %s: %w", path, err)
+	}
+	if raw.Version != 3 || raw.Set != "direct-apps" {
+		return nil, fmt.Errorf("%s: want version 3 set direct-apps, got version %d set %q", path, raw.Version, raw.Set)
+	}
+	apps := &krs.AppPatterns{}
+	for _, a := range raw.Apps {
+		apps.Windows.Apps = append(apps.Windows.Apps, a.Windows...)
+		apps.Darwin.AppDirs = append(apps.Darwin.AppDirs, a.DarwinDirs...)
+		apps.Linux.Apps = append(apps.Linux.Apps, a.Linux...)
+	}
+	return apps, nil
+}
+
 func isEmptyAppPatterns(p *krs.AppPatterns) bool {
 	return len(p.Android.Installers) == 0 &&
 		len(p.Android.Apps) == 0 &&

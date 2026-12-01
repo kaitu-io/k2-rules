@@ -219,6 +219,22 @@ func main() {
 		}
 	}
 
+	// direct-apps.krs: apps-only bundle (no sets) of download / remote / proxy /
+	// cloud-drive clients that always go direct. Standalone, so skipped with
+	// -country. Fatal when the YAML is missing: a release without it would
+	// silently drop the feature.
+	if *onlyCountry == "" {
+		log.Println("=== building direct-apps.krs ===")
+		daPath := filepath.Join("app-bypass", "direct-apps.yaml")
+		daApps, err := loadDirectAppsYAML(daPath)
+		if err != nil {
+			log.Fatalf("load %s: %v", daPath, err)
+		}
+		if err := writeKRSBundle(filepath.Join(*outDir, "direct-apps.krs"), nil, daApps); err != nil {
+			log.Fatalf("write direct-apps.krs: %v", err)
+		}
+	}
+
 	// Generate manifest from whatever .k2b + app-bypass-*.yaml files are
 	// present in the output dir.
 	manifest := buildManifest(*outDir)

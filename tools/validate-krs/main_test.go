@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/kaitu-io/k2-rules/krs"
@@ -111,5 +112,49 @@ func TestCheckRuleFloor_PassesHealthy(t *testing.T) {
 	prev := map[string]int{"cn": 4}
 	if err := checkRuleFloor(dir, prev); err != nil {
 		t.Fatalf("healthy cn should pass: %v", err)
+	}
+}
+
+func writeBundleIn(t *testing.T, dir, name string, b *krs.Bundle) {
+	t.Helper()
+	var buf bytes.Buffer
+	if err := krs.WriteBundle(&buf, b); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, name), buf.Bytes(), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRuleFloor_AppOnlyBundle(t *testing.T) {
+	apps := &krs.AppPatterns{Windows: krs.WindowsPatterns{Apps: []string{"thunder.exe"}}}
+	set := []krs.NamedSet{{Name: "s", DomainSuffixes: []string{"a.com"}}}
+	cases := []struct {
+		name    string
+		file    string
+		bundle  *krs.Bundle
+		wantErr string // "" = pass
+	}{
+		{"apps only passes", "direct-apps.krs", &krs.Bundle{Apps: apps}, ""},
+		{"darwin dirs only counts", "direct-apps.krs", &krs.Bundle{Apps: &krs.AppPatterns{Darwin: krs.DarwinPatterns{AppDirs: []string{"/Applications/X.app"}}}}, ""},
+		{"no apps", "direct-apps.krs", &krs.Bundle{}, "no apps"},
+		{"has a set", "direct-apps.krs", &krs.Bundle{Sets: set, Apps: apps}, "must have no sets"},
+		{"other bundle still needs rules", "xx.krs", &krs.Bundle{Apps: apps}, "0 rules"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			writeBundleIn(t, dir, tc.file, tc.bundle)
+			err := checkRuleFloor(dir, nil)
+			if tc.wantErr == "" {
+				if err != nil {
+					t.Fatalf("want pass, got %v", err)
+				}
+				return
+			}
+			if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
+				t.Fatalf("want error containing %q, got %v", tc.wantErr, err)
+			}
+		})
 	}
 }
