@@ -163,3 +163,33 @@ func TestWriteKRSBundle_RoundTrip(t *testing.T) {
 		t.Errorf("magic: %x", data[0:4])
 	}
 }
+
+// An apps-only bundle (no sets) compiles, round-trips with Windows lowercased,
+// and is listed in the manifest with ruleCount 0.
+func TestWriteKRSBundle_AppsOnly(t *testing.T) {
+	apps := &krs.AppPatterns{}
+	apps.Windows.Apps = []string{"Thunder.exe", "qbittorrent.exe"}
+	apps.Linux.Apps = []string{"qbittorrent-nox"}
+	out := filepath.Join(t.TempDir(), "direct-apps.krs")
+	if err := writeKRSBundle(out, nil, apps); err != nil {
+		t.Fatalf("writeKRSBundle: %v", err)
+	}
+	data, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := krs.ReadBundle(data)
+	if err != nil {
+		t.Fatalf("ReadBundle: %v", err)
+	}
+	if len(got.Sets) != 0 {
+		t.Errorf("sets: %d, want 0", len(got.Sets))
+	}
+	if g := strings.Join(got.Apps.Windows.Apps, ","); g != "qbittorrent.exe,thunder.exe" {
+		t.Errorf("round-trip windows: %s", g)
+	}
+	m := buildManifest(filepath.Dir(out))
+	if mb, ok := m.Bundles["direct-apps"]; !ok || mb.RuleCount != 0 {
+		t.Errorf("manifest entry: %+v ok=%v", mb, ok)
+	}
+}

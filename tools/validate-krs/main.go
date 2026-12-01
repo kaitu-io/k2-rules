@@ -75,6 +75,12 @@ func main() {
 // them too.
 var criticalRegions = []string{"cn", "games", "tencent-overseas"}
 
+// appOnlyBundles carry app patterns and no routing sets, so RuleCount() (which
+// counts domain/IP entries only) is legitimately 0. They skip the region floor
+// and are checked for "no sets, at least one app" instead. Every other bundle
+// with 0 rules still fails.
+var appOnlyBundles = map[string]bool{"direct-apps": true}
+
 // regressionFloorPct: a critical region's new ruleCount must be at least this
 // percent of its previous manifest value.
 const regressionFloorPct = 80
@@ -98,6 +104,15 @@ func checkRuleFloor(dir string, prevCounts map[string]int) error {
 			return fmt.Errorf("%s: %w", filepath.Base(p), err)
 		}
 		region := strings.TrimSuffix(filepath.Base(p), ".krs")
+		if appOnlyBundles[region] {
+			if len(b.Sets) != 0 {
+				return fmt.Errorf("%s: app-only bundle must have no sets, got %d", region, len(b.Sets))
+			}
+			if appCount(b.Apps) == 0 {
+				return fmt.Errorf("%s: app-only bundle has no apps", region)
+			}
+			continue
+		}
 		n := b.RuleCount()
 		if n == 0 {
 			return fmt.Errorf("%s: 0 rules — empty bundle would route the region to all-proxy", region)
@@ -116,6 +131,16 @@ func checkRuleFloor(dir string, prevCounts map[string]int) error {
 		}
 	}
 	return nil
+}
+
+// appCount is the number of app entries across all platforms.
+func appCount(a *krs.AppPatterns) int {
+	if a == nil {
+		return 0
+	}
+	return len(a.Android.Installers) + len(a.Android.Apps) +
+		len(a.Windows.Apps) + len(a.Linux.Apps) +
+		len(a.Darwin.Apps)
 }
 
 // loadPrevCounts reads ruleCount per region from a previous manifest.json path

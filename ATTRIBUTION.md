@@ -84,3 +84,6 @@ repository's project license and is not affected by the bundle license.
 
 - **Tranco** — https://tranco-list.eu (Le Pochat et al., NDSS 2019)
   - Used for: one-time seed of `ads/never-block.txt` (top 2000 of the 2026-11-21 daily list). Not fetched at build time, not part of any published bundle.
+
+- **Loyalsoldier/clash-rules** — https://github.com/Loyalsoldier/clash-rules (GPL-3.0)
+  - Used for: process names of `direct-apps.krs` (`applications.txt`), fetched at build time.

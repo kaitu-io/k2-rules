@@ -14,6 +14,7 @@ const (
 	typeAndroidApps       uint16 = 0x0101
 	typeWindowsApps       uint16 = 0x0200
 	typeDarwinApps        uint16 = 0x0300
+	typeLinuxApps         uint16 = 0x0500
 )
 
 // encodeStringList serializes a sorted []string as concatenated
@@ -88,6 +89,9 @@ func collectAppSections(apps *AppPatterns) []section {
 	if p := encodeStringList(apps.Darwin.Apps); len(p) > 0 {
 		out = append(out, section{typeDarwinApps, p})
 	}
+	if p := encodeStringList(normalizeStrings(apps.Linux.Apps, false)); len(p) > 0 {
+		out = append(out, section{typeLinuxApps, p})
+	}
 	return out
 }
 
@@ -110,6 +114,8 @@ func decodeAppSection(b *Bundle, typeID uint16, payload []byte) error {
 		b.Apps.Windows.Apps = items
 	case typeDarwinApps:
 		b.Apps.Darwin.Apps = items
+	case typeLinuxApps:
+		b.Apps.Linux.Apps = items
 	default:
 		return fmt.Errorf("decodeAppSection: unexpected TypeID 0x%04x", typeID)
 	}

@@ -60,6 +60,7 @@ type AppPatterns struct {
 	Android AndroidPatterns
 	Windows WindowsPatterns
 	Darwin  DarwinPatterns
+	Linux   LinuxPatterns
 }
 
 // AndroidPatterns: Installers do exact-match; Apps support single-* glob.
@@ -76,6 +77,12 @@ type WindowsPatterns struct {
 
 // DarwinPatterns: glob, case-sensitive (macOS process basenames preserve case).
 type DarwinPatterns struct {
+	Apps []string
+}
+
+// LinuxPatterns: exact process names (basename of /proc/PID/exe),
+// case-sensitive, no glob.
+type LinuxPatterns struct {
 	Apps []string
 }
 
