@@ -279,6 +279,26 @@ func runPipe(cmd string, stdin io.Reader) error {
 	return c.Run()
 }
 
+// checkBareSuffixes fails when domains holds a suffix with no dot (a whole
+// TLD) that allowed does not list. google-registry-tld in cn-sites sent every
+// .app / .dev host direct for eight months.
+func checkBareSuffixes(domains, allowed []string) error {
+	ok := make(map[string]bool, len(allowed))
+	for _, a := range allowed {
+		ok[a] = true
+	}
+	var bad []string
+	for _, d := range domains {
+		if !strings.Contains(d, ".") && !ok[d] {
+			bad = append(bad, d)
+		}
+	}
+	if len(bad) > 0 {
+		return fmt.Errorf("whole-TLD suffixes not in the allowed list: %v", bad)
+	}
+	return nil
+}
+
 // validateTencentOverseas fail-closes the daily build. buildSets WARN-continues
 // on a failed source fetch, leaving CIDRs empty; writing that would publish a
 // 0-CIDR tencent-overseas.krs and silently turn the client's reject route into
@@ -407,7 +427,7 @@ func buildSets(svcs []service, v2flyDir string) ([]bundleSet, error) {
 	for _, svc := range svcs {
 		log.Printf("  %s: ", svc.Name)
 
-		var domains, excludeDomains []string
+		var domains, excludeDomains, bareAllowed []string
 
 		// v2fly domain-list-community data files.
 		for _, name := range svc.V2flyNames {
@@ -417,9 +437,17 @@ func buildSets(svcs []service, v2flyDir string) ([]bundleSet, error) {
 				log.Printf("    WARN: v2fly/%s: %v", name, err)
 				continue
 			}
+			if name == svc.BareSuffixSource {
+				bareAllowed = inc
+			}
 			domains = append(domains, inc...)
 			excludeDomains = append(excludeDomains, exc...)
 			log.Printf("    v2fly/%s: %d domains, %d excludes (%d files)", name, len(inc), len(exc), len(visited))
+		}
+		if svc.BareSuffixSource != "" {
+			if err := checkBareSuffixes(domains, bareAllowed); err != nil {
+				log.Fatalf("FATAL: %s: %v (allowed: v2fly/%s)", svc.Name, err, svc.BareSuffixSource)
+			}
 		}
 
 		// v2fly specs resolved with selective inclusion (reject-safe).

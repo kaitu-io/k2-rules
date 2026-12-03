@@ -15,6 +15,11 @@ type service struct {
 	//   become ExcludeDomainSuffixes — Chinese except these subdomains.
 	ExcludeAttr string
 
+	// BareSuffixSource, if set, names one of V2flyNames. Every suffix with no
+	// dot (a whole TLD) the set emits must also be emitted by that file, or the
+	// build fails. Guards direct sets against open TLDs (.app, .dev).
+	BareSuffixSource string
+
 	// V2flySelective lists v2fly include specs ("name [@attr | @-attr]...")
 	// resolved with v2fly's selective-inclusion semantics — see
 	// resolveV2flySelective. Required for any set the client rejects, where
@@ -142,11 +147,15 @@ var countries = []country{
 					"cnb", "coding", "discuz", "dnspod", "duowan", "mocha",
 					// Orphan files: global infrastructure accessible from China.
 					"amp", "apple-intelligence", "cloudns", "connectivity-check",
-					"dynu", "electron", "google-registry-tld", "jquery", "kernel",
+					// Not google-registry-tld: it lists open TLDs (.app, .dev), and
+					// those hosts time out direct from China (2026-12-03).
+					"dynu", "electron", "jquery", "kernel",
 					"linux", "nodejs", "noip", "ookla-speedtest", "openjsfoundation",
 					"openspeedtest",
 					// Orphan files: brands and services accessible from China.
-					"2kgames", "adjust", "aerogard", "airwick", "aparat", "archive",
+					// Not archive (web archives such as archive.org, archive.today):
+					// they time out direct from China (2026-12-03).
+					"2kgames", "adjust", "aerogard", "airwick", "aparat",
 					"asobo", "aviasales", "bethesda", "calgoncarbon", "clearasil",
 					"clearbit", "dettol", "divar", "durex", "enfa", "filimo",
 					"finish", "forza", "idg", "illusion", "kodik", "lumion",
@@ -154,7 +163,8 @@ var countries = []country{
 					"mosmetro", "movefree", "mucinex", "newegg", "nurofen",
 					"ogury", "openx",
 				},
-				ExcludeAttr: "!cn", // exclude overseas variants (hk.weibo.com, jd.hk)
+				ExcludeAttr:      "!cn", // exclude overseas variants (hk.weibo.com, jd.hk)
+				BareSuffixSource: "tld-cn",
 			},
 		},
 	},
