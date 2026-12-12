@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 2,
+  "version": "2026-12-12T14:57:40Z",
+  "bundles": {
+    "ads": {
+      "sha256": "294c25ea445e392eb0aa3003bb4b165451c0481968100053c586b5a29bd02f36",
+      "size": 21228,
+      "ruleCount": 893
+    },
+    "ae": {
+      "sha256": "ecefebeb49807e397b7da459ab102bbbf5780ba5f9c67baf679657a0bc66b625",
+      "size": 98010,
+      "ruleCount": 5028
+    },
+    "ae-direct": {
+      "sha256": "d64b62d69a079d8d87be259da488dd1eb730309d87948de1c41566787515c728",
+      "size": 127090,
+      "ruleCount": 0
+    },
+    "ageverify": {
+      "sha256": "8260c60b244888ca29d5d97bc4b2f1398bc07fa4d7befd85f303ccd071bcf4f6",
+      "size": 138372,
+      "ruleCount": 6731
+    },
+    "bd": {
+      "sha256": "0d31cefa39faebd8146ccba6d749e4ded18eb4e891e839cfca813b1d31c3e2ed",
+      "size": 104029,
+      "ruleCount": 5035
+    },
+    "bd-direct": {
+      "sha256": "85e041a1e0bae1b5ee9412a61141ffc79dc262484bde73d27cc53b398e481275",
+      "size": 103687,
+      "ruleCount": 0
+    },
+    "by": {
+      "sha256": "3306e6fdd4f5540e3556ae4c97cbb252be2731db4083d96909d04d94cc95c727",
+      "size": 23246,
+      "ruleCount": 1092
+    },
+    "by-direct": {
+      "sha256": "23f661497ffb0e84d884a5d7fd5753aa473ca33d96c4ff35cab3e6dfa486b1c3",
+      "size": 22374,
+      "ruleCount": 0
+    },
+    "cn": {
+      "sha256": "d4101949086a10ecd5c4535b8e5fff636f80e26fa12a211ad16a777f66f3c88b",
+      "size": 249898,
+      "ruleCount": 13109
+    },
+    "cn-direct": {
+      "sha256": "dd54660363861fd81bdcc2e7e43e129a4b78209bf0e19ebff9f83bfe99b4bd92",
+      "size": 246150,
+      "ruleCount": 0
+    },
+    "direct-apps": {
+      "sha256": "ea371e5e18d3a5fc8c4e4bc3dc3b72f49cb44496c1acb87a9563a93864f1689c",
+      "size": 1712,
+      "ruleCount": 0
+    },
+    "eg": {
+      "sha256": "b7919b1e80a691d5510ef6010efbfd9e00b1d12e0645d0454ae25f981f60e8c7",
+      "size": 32814,
+      "ruleCount": 1680
+    },
+    "eg-direct": {
+      "sha256": "0dc39a15c7aea98cd9f50eb3fe067912927559cc0be9390ff2d33aab5236f415",
+      "size": 31342,
+      "ruleCount": 0
+    },
+    "games": {
+      "sha256": "7d218f525a0d9f936cf3461c44a81e999f7b4f23e7ce08245569e44d01a9a07e",
+      "size": 21517,
+      "ruleCount": 979
+    },
+    "gb": {
+      "sha256": "f19a5cd7780bddf74884df2aa2f10b2da5574538bce40340fa34760b9c3bb1c7",
+      "size": 489381,
+      "ruleCount": 30462
+    },
+    "gb-direct": {
+      "sha256": "fde93439dfedb786ebb920ffd655ea8eca1b0bd05d7f1c6c5cd01ab1ecec5824",
+      "size": 750513,
+      "ruleCount": 0
+    },
+    "id": {
+      "sha256": "e9ecd4d8aee4819945154cb59831e7f3d0f5403e521d29c64021f714746a6e07",
+      "size": 211714,
+      "ruleCount": 10256
+    },
+    "id-direct": {
+      "sha256": "2e7595f369b22781e64c8ef79a867c6967b876aecd508217920e16084c633d24",
+      "size": 211010,
+      "ruleCount": 0
+    },
+    "ir": {
+      "sha256": "41b8a1f0e09c4d58cd12dd00868870c260b765bd478e5394e06d20e0e9cd30b8",
+      "size": 2607112,
+      "ruleCount": 131125
+    },
+    "ir-direct": {
+      "sha256": "2c0a7bf363cc479419402a69618832e440ba1f44cd9461bd962c5fa6f2e0e5c5",
+      "size": 2348253,
+      "ruleCount": 0
+    },
+    "kz": {
+      "sha256": "d5c38526dab0c739052660651c19e42758afbbd06e858feab6ebf07a76a7926d",
+      "size": 52889,
+      "ruleCount": 2622
+    },
+    "kz-direct": {
+      "sha256": "01688c153bf62ce31b1a74d9fd244420ceb8650e44237000fb10baceac312de4",
+      "size": 53053,
+      "ruleCount": 0
+    },
+    "mm": {
+      "sha256": "31fd420dca6d81a6f19b56ecf9eab995575343ffdceb8abf419267f21e4f5452",
+      "size": 36971,
+      "ruleCount": 1573
+    },
+    "mm-direct": {
+      "sha256": "36a4de23332b49b6bedeaa3e72d1970ee5d62ce3841b423ce0c79525781934ca",
+      "size": 35609,
+      "ruleCount": 0
+    },
+    "overseas": {
+      "sha256": "f9017a044d1bdbada6488dfe26284c99c52379e54a8e90ff75a96db38cbd34af",
+      "size": 612523,
+      "ruleCount": 28558
+    },
+    "pk": {
+      "sha256": "152e3e17705a70f8fd3ec74ad6735954079f2902057c0b12b76285d2ce93aa0f",
+      "size": 47262,
+      "ruleCount": 2371
+    },
+    "pk-direct": {
+      "sha256": "a381a92b726f02c56da658cd04dd656bb692fe5ff57a3d1255e1923cd0820c14",
+      "size": 46660,
+      "ruleCount": 0
+    },
+    "ru": {
+      "sha256": "9ce103d770039962a00fdf5338f51d60f761e049101462198c3420c46b71bc72",
+      "size": 2861355,
+      "ruleCount": 172287
+    },
+    "ru-direct": {
+      "sha256": "8903ce3e33c955ffbd78a506dfa6d2c0626a76b39796627814190a12528a354d",
+      "size": 2721096,
+      "ruleCount": 0
+    },
+    "sa": {
+      "sha256": "c602dee8bf336ec8c1a257f3fa34395adcbdaaa8c9a7346375d15ab748c28c2b",
+      "size": 49074,
+      "ruleCount": 2658
+    },
+    "sa-direct": {
+      "sha256": "41dca0d5acf9aeeec98db1ef006d78953613d7efbe2319134164eac85b8f1236",
+      "size": 48998,
+      "ruleCount": 0
+    },
+    "tencent-overseas": {
+      "sha256": "f647519f518c891a92b816b422395d3d50627d57b73b139b505a072e0282dd45",
+      "size": 857,
+      "ruleCount": 81
+    },
+    "th": {
+      "sha256": "255344d414caeed45c7f6e3600176bcbe06eaf4db2546eb9cd5a24e26f61bb29",
+      "size": 61204,
+      "ruleCount": 3228
+    },
+    "th-direct": {
+      "sha256": "52c14bac2c8dd5b1dcd730610339b642a22a8f5e0259dcf0e996ca870110ada7",
+      "size": 78316,
+      "ruleCount": 0
+    },
+    "tm": {
+      "sha256": "40e59fbe5e2e71ddfb9e341e04a2fbba76b79e65d3d9da4f0e2ca0b975941b86",
+      "size": 11099,
+      "ruleCount": 514
+    },
+    "tm-direct": {
+      "sha256": "7fac1467a52b9320f5c3ada59a8ae45c24cddd064ceb0ec3d2c9a443f00e5ae8",
+      "size": 10191,
+      "ruleCount": 0
+    },
+    "tr": {
+      "sha256": "446e115c18cae5371caff77dca66515886fdcb3173bad964b133eb466d07e237",
+      "size": 96974,
+      "ruleCount": 5124
+    },
+    "tr-direct": {
+      "sha256": "ad3910df5cda7f7209f5dee45312f11baeea6b6480152b5bc9a0a4e6b5db8f58",
+      "size": 97902,
+      "ruleCount": 0
+    },
+    "uz": {
+      "sha256": "0f3810c97ef3f9f839483a5fb2be8a8157e62e6f0e1b2488aa711ea14e34fad6",
+      "size": 18641,
+      "ruleCount": 993
+    },
+    "uz-direct": {
+      "sha256": "f1bf7cb2d8046ffe0729d0c44b1a5c435e9d4b291e56149d9a0b56e04d595c84",
+      "size": 20511,
+      "ruleCount": 0
+    },
+    "vn": {
+      "sha256": "96124546a582db75c1dd0931b2d1868356de586d2a9d2203a1e84683e0120876",
+      "size": 77682,
+      "ruleCount": 3682
+    },
+    "vn-direct": {
+      "sha256": "ff45bfb415159198e6c911d3013bb932eef85ce6b1335f99be743b7bba786d8f",
+      "size": 79142,
+      "ruleCount": 0
+    }
+  }
+}
