@@ -163,6 +163,11 @@ var countries = []country{
 					"mosmetro", "movefree", "mucinex", "newegg", "nurofen",
 					"ogury", "openx",
 				},
+				// Foreign sites that serve nothing to datacenter IPs but work
+				// direct from China. Measure both before adding one.
+				OrphanDomains: []string{
+					"ppomppu.co.kr", // KR forum: empty 200 via every node (2026-12-22)
+				},
 				ExcludeAttr:      "!cn", // exclude overseas variants (hk.weibo.com, jd.hk)
 				BareSuffixSource: "tld-cn",
 			},

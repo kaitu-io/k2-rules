@@ -62,3 +62,16 @@ func TestCNSites_NoSourcesBlockedInChina(t *testing.T) {
 		}
 	}
 }
+
+// ppomppu.co.kr (KR forum) answers datacenter IPs with an empty 200, so it is
+// blank through every node, while direct from China returns the full page
+// (2026-12-22, ticket 104248: 7 nodes 0 bytes, Nanning Telecom 6/6 full).
+// The apex entry covers www, m and the cdn hosts.
+func TestCNSites_PpomppuDirect(t *testing.T) {
+	for _, d := range cnSites(t).OrphanDomains {
+		if d == "ppomppu.co.kr" {
+			return
+		}
+	}
+	t.Error("cn-sites OrphanDomains lacks ppomppu.co.kr")
+}
