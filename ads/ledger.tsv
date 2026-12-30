@@ -105,12 +105,15 @@ adpm.app.qq.com	baseline
 ads-api-o.api.leiniao.com	baseline
 ads-api-t.my7v.com	baseline
 ads-api.duolingo.com	baseline
+ads-api.tiktok.com	2026-12-30
+ads-api.twitter.com	2026-12-30
 ads-gate.wildberries.ru	baseline
 ads-img.mozilla.org	baseline
 ads-integration.rustore.ru	baseline
 ads-media.wildberries.ru	baseline
 ads-o.res.leiniao.com	baseline
 ads-pixiv.net	baseline
+ads-sg.tiktok.com	2026-12-30
 ads-twitter.com	baseline
 ads-union.jd.com	baseline
 ads-uo.api.leiniao.com	baseline
@@ -127,6 +130,7 @@ ads.sber.ru	baseline
 ads.service.kugou.com	baseline
 ads.sina.com	baseline
 ads.sohu.com	baseline
+ads.tiktok.com	2026-12-30
 ads.trafficjunky.net	baseline
 ads.uc.cn	baseline
 ads.union.jd.com	baseline
@@ -240,7 +244,6 @@ analytics.cloud.unity3d.com	baseline
 analytics.facebook.com	baseline
 analytics.google.com	baseline
 analytics.mobile.yandex.net	baseline
-analytics.tiktok.com	baseline
 analytics.umetrip.com	baseline
 analytics.vk.com	baseline
 analytics.vk.ru	baseline
@@ -283,7 +286,6 @@ appmetrica.yandex.com	baseline
 appmetrica.yandex.net	baseline
 appmetrica.yandex.ru	baseline
 appmetrica.yango.com	baseline
-appsflyersdk.com	baseline
 apptracer.ru	baseline
 ar.umeng.com	baseline
 ark.letv.com	baseline
@@ -737,10 +739,6 @@ sbeacon.sina.com.cn	baseline
 sbermarketing.ru	baseline
 sclick.baidu.com	baseline
 sdkclick.mobile.sina.cn	baseline
-segment.com	baseline
-segment.io	baseline
-segmenthub.com	baseline
-segmentify.com	baseline
 sensors.umetrip.com.cn	baseline
 sentry-ng.g.smailru.net	baseline
 sentry.d.mi.com	baseline
@@ -784,7 +782,6 @@ stacks.vk-portal.net	baseline
 stat.m.jd.com	baseline
 stat.y.qq.com	baseline
 stat.youku.com	baseline
-static.hotjar.com	baseline
 static.javhd.com	baseline
 static.sensorsdata.cn	baseline
 statis.api.3g.youku.com	baseline
